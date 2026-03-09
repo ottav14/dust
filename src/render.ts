@@ -8,7 +8,7 @@ let loader: GLTFLoader;
 
 export const initRenderer = () => {
     scene = new THREE.Scene()
-    scene.background = new THREE.Color(0x202020)
+    scene.background = new THREE.Color(0x000);
 
     camera = new THREE.PerspectiveCamera(
         75,

@@ -1,25 +1,33 @@
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
+import * as PHYSICS from './physics.ts';
 
 class Player {
     pitch: THREE.Object3D;
     yaw: THREE.Object3D;
     camera;
+    cameraEmpty;
     body;
     canJump;
+    sitting;
+    height;
 
     constructor(world: CANNON.World, scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
+        this.cameraEmpty = new THREE.Object3D();
         this.yaw = new THREE.Object3D();
         this.pitch = new THREE.Object3D();
+        this.cameraEmpty.add(this.yaw);
         this.yaw.add(this.pitch);
         this.pitch.add(camera);
         scene.add(this.yaw);
-        this.yaw.position.set(0, 3, 0);
         this.camera = camera;
+        this.height = 0.5;
+        this.yaw.position.set(0, this.height, 0);
         this.canJump = false;
+        this.sitting = false;
 
         const radius = 0.4;
-        const height = 1.0;
+        const height = this.height;
 
         const sphereTop = new CANNON.Sphere(radius);
         const sphereBottom = new CANNON.Sphere(radius);
@@ -56,6 +64,13 @@ class Player {
                 this.canJump = true;
             }
         });
+
+    }
+
+    sit(chairPosition: THREE.Vector3) {
+        this.sitting = true;
+        this.body.position.set(chairPosition.x, chairPosition.y + 1.5*this.height, chairPosition.z);
+        PHYSICS.hideBodyByID(this.body.id);
     }
 }
 export default Player;

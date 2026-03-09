@@ -15,6 +15,7 @@
   },
   "dependencies": {
     "cannon-es": "^0.20.0",
+    "clippyjs": "^0.1.0",
     "three": "^0.183.2"
   }
 }
